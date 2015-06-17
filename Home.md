@@ -130,3 +130,74 @@ ________________________________________________________________________________
               Defining getters and setters for the properties which are to be retrieved from .yml file
         ApplicationSetup.java
               Adding configuration of AppProperties.java into main class file.
+__________________________________________________________________________________________________________
+**Example of displaying content in different languages.
+   i.e. either by defining manually or detecting system language.**
+__________________________________________________________________________________________________________
+**Commit 6 [17/06/2015]**
+__________________________________________________________________________________________________________
+**adding locale property in .yml file for retrieving about which locale to pass in.**
+
+       For e.g. 'locale: hi_IN' 
+         by passing above locale the content will be displayed in hindi language.
+
+       For e.g. 'locale: en_US' 
+          by passing above locale the content will be displayed in english language.
+
+ After defining locale there is need to retrieve system locale.
+
+       System.out.println("Getting locale:" + appProperties.getLocale());
+       Locale.setDefault(new Locale(appProperties.getLocale()));
+
+       The above code will fetch system locale and will set it.
+
+Printing the message:
+
+   System.out.println(ResourceBundle.getBundle("MessagesBundle").getString("hello.text"));
+
+  The above line will print that message which will be stored in 'hello.text'
+
+  Message defined in hello.text
+
+          hello.text=Hello text for application
+
+  Defining locale in AppProperties file.
+
+          private String locale;
+
+          public String getLocale(){
+              return this.locale;
+          }
+
+          public void setLocale(String locale) {
+               this.locale = locale;
+          }
+__________________________________________________________________________________________________________
+**Commit 7 [17/06/2015]**
+__________________________________________________________________________________________________________
+**Adding es_MX locale and hi_IN removed.** 
+
+       -locale: hi_IN(Removed)
+       +locale: es_MX(Added)
+
+        Added Spanish language in locale.
+
+__________________________________________________________________________________________________________
+**Commit 8** [17/06/2015]
+__________________________________________________________________________________________________________
+ Adding new structure for messages yml file. This will be use for default i18n.
+    
+    **Adding yml structure**
+        _ --src/main/resources/MessagesBundle/EN/system.yml_
+
+           welcome: Welcome to the web
+      
+           Error:
+           PageNotFound: {0} not found. Please press home.
+ 
+           _src/main/resources/MessagesBundle/ES/system.yml_
+
+           welcome: Bienvenidos a la web.
+      
+           Error:
+           PageNotFound: {0} extraviado. Por favor presione casa.
