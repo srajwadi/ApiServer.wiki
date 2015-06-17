@@ -153,9 +153,9 @@ ________________________________________________________________________________
 
 Printing the message:
 
-   System.out.println(ResourceBundle.getBundle("MessagesBundle").getString("hello.text"));
+          System.out.println(ResourceBundle.getBundle("MessagesBundle").getString("hello.text"));
 
-  The above line will print that message which will be stored in 'hello.text'
+          The above line will print that message which will be stored in 'hello.text'
 
   Message defined in hello.text
 
