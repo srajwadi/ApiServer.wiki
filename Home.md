@@ -201,3 +201,46 @@ ________________________________________________________________________________
       
            Error:
            PageNotFound: {0} extraviado. Por favor presione casa.
+__________________________________________________________________________________________________________
+**Commit 9** [07/07/2015]
+__________________________________________________________________________________________________________
+ Removing implementation of Spring message bundle usage. We are going to implement custom message resolver.
+      
+      **ApplicationSetup.java**
+           Removing use of resource bundle to implement the functionalities using custom methods.
+
+      **MessagesBundle_en_US.properties**
+           Removed properties file related to resource bundle as they were only to test the working of        ResourceBundle
+
+       **messagesBundle_es_MX.properties**
+           Removed properties file related to resource bundle as they were only to test the working of        ResourceBundle
+__________________________________________________________________________________________________________
+**Commit 10** [08/07/2015]
+__________________________________________________________________________________________________________
+ Adding custom message bundle that reads from file structure and build dictionary to serve based on locale.
+
+**Yaml files**
+
+     **application-dev.yml**
+          Adding locale to yaml file.
+
+     **application.yml**
+          Adding locale to yaml file.
+
+**Interface**
+
+      **MapDictionaryService.java**
+            Adding interface having getValue method with key parameter.
+
+**Implementation Class**
+
+      **MapDictionaryServiceImpl.java**
+            Implementing MapDictionaryServic interface to define functionality of the method.This method will get the values from properties file according to requirement.And the locale will be fetched from yaml file.
+
+**Properties File**
+
+     **error.properties**
+         Adding error messages with message numbers.
+
+     **system.properties**
+         Adding system messages.
